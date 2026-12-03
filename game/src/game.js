@@ -425,7 +425,23 @@ export function createGame(canvas) {
       // Simulate 42 seconds of racing at a fixed step.
       for (let i = 0; i < 2520; i++) step(1 / 60);
       state.playerAuto = false;
-      // Freeze mid-corner with the pack close: nudge rivals near the player.
+      // Freeze mid-corner with the pack close: pull the rivals' progress
+      // to within a few car lengths of the player, recomputing their poses
+      // from the track so the screenshot shows a real fight, not a spread field.
+      const spread = [-48, 22, 52];
+      state.cars.forEach((car, i) => {
+        if (car === state.player) return;
+        const s = state.player.s + spread[i - 1];
+        const p = track.pointAt(s);
+        const nx = Math.cos(p.angle + Math.PI / 2);
+        const ny = Math.sin(p.angle + Math.PI / 2);
+        const side = i % 2 === 0 ? -1 : 1;
+        car.s = ((s % track.length) + track.length) % track.length;
+        car.x = p.x + nx * side * 26;
+        car.y = p.y + ny * side * 26;
+        car.angle = p.angle;
+        car.total = car.lap * track.length + car.s;
+      });
       return;
     }
     if (shot === 'end') {

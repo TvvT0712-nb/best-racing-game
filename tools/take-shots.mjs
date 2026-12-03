@@ -7,7 +7,7 @@
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require('/home/hatch/workspace/makefun/arcade-game-entry/node_modules/playwright-core');
+const { chromium } = require('/home/hatch/workspace/makefun/racing-tools/node_modules/playwright-core');
 
 const exe = process.env.CHROME_PATH || '/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome';
 const port = process.env.PORT || 8081;
